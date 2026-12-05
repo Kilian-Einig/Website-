@@ -42,6 +42,28 @@
   function onScroll() { hd.classList.toggle('scrolled', scrollY > 8); }
   if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
+  /* Farbschema: schlichter Umschalter in der Kopfleiste, Auswahl wird gemerkt */
+  (function () {
+    var nav = document.querySelector('header.nav .nav-in'); if (!nav) return;
+    var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+    var COL = { light: '#FAFAFA', dark: '#0C0B0A' };
+    var cur = function () { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; };
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'theme';
+    btn.setAttribute('aria-label', 'Dunkles Design umschalten');
+    btn.setAttribute('aria-pressed', String(cur() === 'dark'));
+    btn.innerHTML = '<span class="theme-track"><span class="theme-knob"></span></span>';
+    nav.appendChild(btn);
+    if (meta) meta.setAttribute('content', COL[cur()]);
+    btn.addEventListener('click', function () {
+      var t = cur() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      btn.setAttribute('aria-pressed', String(t === 'dark'));
+      if (meta) meta.setAttribute('content', COL[t]);
+      try { localStorage.setItem('ke-theme', t); } catch (e) {}
+    });
+  })();
+
   /* Auftauchen beim Scrollen. Was beim Laden schon im Bild ist, bleibt sofort sichtbar. */
   var revealIO = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
@@ -89,7 +111,7 @@
         }
         return out;
       }
-      var cover = { cls: 'kp-cover dark', html: '<svg viewBox="10 10 90 100" aria-hidden="true"><path d="M10,10 H100 V40 L60,60 L100,80 V110 H10 Z"/></svg><div><p class="kc-name">Kilian Einig</p><p class="label">Projekte · Katalog</p></div>' };
+      var cover = { cls: 'kp-cover dark front', html: '<svg viewBox="10 10 90 100" aria-hidden="true"><path d="M10,10 H100 V40 L60,60 L100,80 V110 H10 Z"/></svg><p class="kc-line">Innenarchitektur · Produktdesign · Mechatronik</p>' };
       var toc = { cls: 'kp-toc', html: '' };
       var spreads = [{ proj: null, l: cover, r: toc }];
       S.projekte.forEach(function (q, n) {
@@ -118,8 +140,8 @@
         for (var i = 0; i < pages.length; i += 2) spreads.push({ proj: q, l: pages[i], r: pages[i + 1] || { cls: 'kp-blank', html: '' } });
       });
       spreads.push({ proj: null, l: { cls: 'kp-contact', html:
-        '<p class="label kt-head">Kontakt</p><p class="kc-big">Kilian Einig</p><p><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></p><p><a href="' + esc(S.instagram.url) + '" target="_blank" rel="noopener">Instagram ' + esc(S.instagram.name) + '</a></p><p>kilianeinig.de</p>' },
-        r: { cls: 'kp-cover dark back', html: '<svg viewBox="10 10 90 100" aria-hidden="true"><path d="M10,10 H100 V40 L60,60 L100,80 V110 H10 Z"/></svg><p class="label">kilianeinig.de</p>' } });
+        '<p class="label kt-head">Kontakt</p><p><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></p><p><a href="' + esc(S.instagram.url) + '" target="_blank" rel="noopener">Instagram ' + esc(S.instagram.name) + '</a></p><p><a href="/">kilianeinig.de</a></p>' },
+        r: { cls: 'kp-cover dark back', html: '<div class="kc-brand"><svg viewBox="10 10 90 100" aria-hidden="true"><path d="M10,10 H100 V40 L60,60 L100,80 V110 H10 Z"/></svg><span>Kilian Einig</span></div>' } });
       toc.html = '<p class="label kt-head">Inhalt</p><ol class="kt-list">' + S.projekte.map(function (q, n) {
         return '<li><button type="button" data-go="' + kindex[q.id] + '"><span class="ko-n">' + two(n + 1) + '</span><strong>' + esc(q.titel) + '</strong><em>' + esc(q.art) + '</em></button></li>';
       }).join('') + '</ol>';

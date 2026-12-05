@@ -123,7 +123,7 @@ a.count{font-weight:400}
 @media (max-width:760px){.feld{grid-template-columns:1fr}}
 
 /* ---------- Über mich ---------- */
-.quote{margin:0 auto var(--space-l);max-width:800px;text-align:center}
+.quote{margin:var(--space-l) auto;max-width:800px;text-align:center}
 .quote p{margin:0;font-size:clamp(28px,3vw,48px);font-weight:300;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:start}
 .about figure{margin:0;background:var(--surface)}
@@ -275,8 +275,11 @@ html.kat-lock{overflow:hidden}
 .kp-cover svg{width:calc(var(--f) * 14);fill:var(--paper)}
 .kc-name{margin:0;font-size:calc(var(--f) * 5);font-weight:700;letter-spacing:-.04em;line-height:1}
 .kp-cover .label{margin:calc(var(--f) * 1) 0 0;font-size:calc(var(--f) * .8);color:var(--on-stage-dim)}
+.kp-cover.front .kp-in{align-items:center;justify-content:center;gap:calc(var(--f) * 3.5)}
+.kc-line{margin:0;text-align:center;font-size:calc(var(--f) * .95);font-weight:400;letter-spacing:-.01em;white-space:nowrap}
 .kp-cover.back .kp-in{align-items:center;justify-content:center;gap:calc(var(--f) * 3)}
-.kp-cover.back svg{width:calc(var(--f) * 8)}
+.kc-brand{display:flex;align-items:center;gap:calc(var(--f) * 1.3);text-transform:uppercase;letter-spacing:.2em;font-weight:700;font-size:calc(var(--f) * 1.15);white-space:nowrap}
+.kp-cover.back .kc-brand svg{width:calc(var(--f) * 3.6);height:auto;fill:currentColor;flex:none}
 .kt-head{margin:0 0 calc(var(--f) * 3.5);font-size:calc(var(--f) * .8);color:var(--stone)}
 .kt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .kt-list button,.kt-go{display:grid;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -412,3 +415,52 @@ dialog.lb .x:focus-visible{outline-color:var(--on-stage)}
 @keyframes clipUp{from{clip-path:inset(30% 0 0 0);opacity:.4}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0s!important}}
 
+
+
+/* =========================================================
+   Dunkles Design + Umschalter  (data-theme="dark")
+   Rein additiv: nur Overrides. Fotos bleiben unverändert.
+   Immersive Bühnen (.stage-dark/.konfig) und das Heft (.kat)
+   bleiben bewusst wie gehabt. Reine Strichzeichnungen behalten
+   eine helle Fläche, sonst wären die Linien unsichtbar.
+   ========================================================= */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0C0B0A;
+  --ink:#F2F1ED;
+  --surface:#1A1917;
+  --graphite:#B9B6AF;
+  --stone:#8C887F;
+  --rule:#2A2825;
+}
+/* Kopfleiste beim Scrollen / auf Unterseiten: dunkel statt hell */
+html[data-theme="dark"] .nav.scrolled{background:rgba(12,11,10,.9);border-bottom-color:var(--rule)}
+html[data-theme="dark"] body:not([data-page="home"]) .nav{background:rgba(12,11,10,.9)}
+/* Button-Hover sinnvoll im Dunkeln */
+html[data-theme="dark"] .btn:hover{background:#D8D6D0}
+html[data-theme="dark"] .btn-light:hover{background:#262420}
+/* Strichzeichnungen im Projektkopf behalten helle Fläche */
+html[data-theme="dark"] .pp-hero.light{background:#fff}
+/* Kontaktband bleibt ein heller „Invers"-Block – gedämpfter Text lesbar halten */
+html[data-theme="dark"] .contact-sub{color:#5E5B55}
+/* Porträt ist freigestellt (transparent) – Fläche dahinter im Dunkelmodus hell lassen, Bild bleibt original */
+html[data-theme="dark"] .about figure{background:#F0F0F0}
+/* Pläne/Renderings: im Dunkelmodus keine weiße Fläche und keine sichtbare Box – Bild liegt frei auf der Seite */
+html[data-theme="dark"] .kf.draw .kf-img{background:transparent}
+/* Heft/Katalog folgt dem Dunkelmodus (dunkle Seiten, helle Schrift) */
+html[data-theme="dark"] .kat{background:#000}
+html[data-theme="dark"] .kat-spread,html[data-theme="dark"] .kat-leaf .lf-face{box-shadow:0 16px 54px rgba(0,0,0,.6),0 0 0 1px var(--rule)}
+html[data-theme="dark"] .kp.l{box-shadow:inset -1px 0 0 var(--rule)}
+html[data-theme="dark"] .kt-list button,html[data-theme="dark"] .kp-open dl{border-color:var(--rule)}
+html[data-theme="dark"] .kat-nav{border-color:var(--rule)}
+html[data-theme="dark"] .kp-cover.dark{background:#1A1917;color:#F2F1ED}
+html[data-theme="dark"] .kp-cover.dark svg{fill:#F2F1ED}
+
+/* Umschalter in der Kopfleiste – schlichter Schalter, nimmt die Schriftfarbe an */
+.theme{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.theme-track{position:relative;display:block;width:44px;height:25px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.85;transition:transform 250ms var(--ease),opacity 200ms var(--ease)}
+.theme:hover .theme-track{opacity:1}
+.theme:active .theme-track{transform:scale(.95)}
+.theme-knob{position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:currentColor;transition:transform 300ms var(--ease)}
+.theme[aria-pressed="true"] .theme-knob{transform:translateX(19px)}
+@media (prefers-reduced-motion:reduce){.theme-track,.theme-knob{transition:none}}
