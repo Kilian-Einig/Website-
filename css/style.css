@@ -53,6 +53,8 @@ body:not([data-page="home"]) .nav{position:sticky;background:rgba(250,250,250,.9
 .nav-in{height:var(--header-h);display:flex;align-items:center;gap:clamp(16px,3vw,40px)}
 .brand{display:inline-flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:14px;min-height:44px}
 .brand svg{height:24px;width:auto;fill:currentColor;flex:none}
+/* Logo pink – zum Prüfen */
+.brand svg,.hero-mark{fill:#E6007E !important}
 .links ul{display:flex;gap:clamp(16px,2.4vw,36px);list-style:none;margin:0;padding:0}
 .links a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.15em}
 .links a::after{content:"";position:absolute;left:0;right:.15em;bottom:12px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 300ms var(--ease)}
