@@ -168,6 +168,8 @@ a.count{font-weight:400}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:28px 8px}
 .foot .brand{margin-right:0}
 .foot-line{margin:0 auto;padding-block:8px 28px}
+.links a.insta{gap:7px}
+.ico-insta{width:16px;height:16px;flex:none;fill:currentColor}
 
 /* ---------- Projektseite ---------- */
 .pp-head{padding-block:clamp(24px,4vw,56px) var(--space-m)}
