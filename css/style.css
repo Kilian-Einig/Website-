@@ -218,7 +218,6 @@ a.count{font-weight:400}
 .pp-tools{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .kat-open{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-small);cursor:pointer;transition:background var(--t-ui),color var(--t-ui)}
 .kat-open:hover{background:var(--ink);color:var(--paper)}
-@media (max-width:900px){.kat-open{display:none}}
 html.kat-lock{overflow:hidden}
 .kat{position:fixed;inset:0;z-index:60;background:#E7E6E2;display:none}
 .kat.on{display:flex;flex-direction:column}
@@ -240,6 +239,33 @@ html.kat-lock{overflow:hidden}
 .kat-leaf .lf-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-transform:translateZ(0);overflow:hidden;background:var(--paper)}
 .kat-leaf .lf-back{transform:rotateY(180deg)}
 .kat-leaf .kp{position:absolute;inset:0}
+
+/* ---- Katalog auf dem Handy: eine Seite pro Bildschirm, wischen oder tippen ---- */
+.kat-slide{display:none}
+.kat.m .kat-spread,.kat.m .kat-leaf,.kat.m .kat-nav{display:none}
+.kat.m .kat-stage{padding:0 14px 14px;perspective:none}
+.kat.m .kat-book{--w:min(560px,calc(100vw - 28px));--f:calc(var(--w) / 22);width:var(--w);max-width:100%;height:100%;aspect-ratio:auto;transform-style:flat}
+.kat.m .kat-slide{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper);box-shadow:0 16px 54px rgba(30,28,24,.22)}
+.kat.m .kat-track{display:flex;width:100%;height:100%;will-change:transform}
+.kat.m .kat-book .kp{position:relative;flex:0 0 100%;width:100%;height:100%;box-shadow:none}
+.kat.m .kp-in{inset:calc(var(--f) * 2.8) calc(var(--f) * 2)}
+.kat.m .kp.r .kp-in{left:calc(var(--f) * 2);right:calc(var(--f) * 2)}
+.kat.m .kp-head{top:calc(var(--f) * 1.4);left:calc(var(--f) * 2);right:calc(var(--f) * 2)}
+.kat.m .kp-open .kp-in,.kat.m .kp-steps .kp-in{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.kat.m .ko-txt{columns:1;flex:none;overflow:visible;font-size:calc(var(--f) * 1.05)}
+.kat.m .ko-top h2{font-size:calc(var(--f) * 2.6);overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto}
+.kat.m .ko-kurz{font-size:calc(var(--f) * 1.5);max-width:none}
+.kat.m .kp-open dl{grid-template-columns:1fr 1fr;gap:calc(var(--f) * 1.1) calc(var(--f) * 1.6)}
+.kat.m .kp-steps .kp-in{display:block}
+.kat.m .ks{display:block;margin-bottom:calc(var(--f) * 2.2)}
+.kat.m .ks .kf{height:44vw;margin-bottom:calc(var(--f) * .8)}
+.kat.m .ks h3{font-size:calc(var(--f) * 1.4)}
+.kat.m .kt-list strong{font-size:calc(var(--f) * 1.7)}
+.kat.m .kt-list button{grid-template-columns:calc(var(--f) * 3) 1fr;padding:calc(var(--f) * 1.1) 0}
+.kat.m .kt-list em{grid-column:2;margin-top:.25em}
+.kat.m .kt-go strong,.kat.m .kc-big{font-size:calc(var(--f) * 2.8)}
+.kat.m .kp-cover svg{width:calc(var(--f) * 8)}
+.kat.m .kc-line{white-space:normal;text-align:center}
 
 .kp{position:relative;min-width:0;overflow:hidden;font-size:calc(var(--f) * 1.1);line-height:1.45}
 .kp.l{box-shadow:inset -1px 0 0 #ECEBE8}
