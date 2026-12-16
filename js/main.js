@@ -82,7 +82,7 @@
     /* Katalog: alle Projekte als ein durchgehendes Heft, Doppelseite unter Doppelseite zum Scrollen.
        Heller, ruhiger Hintergrund, weiche Einblendung. Bilder frei im Raster, keins doppelt,
        Zeichnungen und Pläne nie beschnitten. Nur am Rechner. */
-    var kat = null, kspreads = [], kindex = {}, kpages = [], spreadToPage = {}, pageSpread = [];
+    var kat = null, kspreads = [], kindex = {};
     var DRAW = /(plan|schnitt|ansicht|explosion|prinzip|p22|kammerleben|skelett-render)/;
     function katBuild() {
       var two = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -146,15 +146,6 @@
         return '<li><button type="button" data-go="' + kindex[q.id] + '"><span class="ko-n">' + two(n + 1) + '</span><strong>' + esc(q.titel) + '</strong><em>' + esc(q.art) + '</em></button></li>';
       }).join('') + '</ol>';
       kspreads = spreads;
-      /* Für das Handy das Heft in eine Folge einzelner Seiten auflösen (Leerseiten weg). */
-      kpages = []; spreadToPage = {}; pageSpread = [];
-      kspreads.forEach(function (sp, si) {
-        spreadToPage[si] = kpages.length;
-        [sp.l, sp.r].forEach(function (pg) {
-          if (!pg || /kp-blank/.test(pg.cls)) return;
-          pageSpread.push(si); kpages.push({ proj: sp.proj, pg: pg });
-        });
-      });
 
       var page = function (sp, pg, side) {
         var full = /kp-cover|kp-blank/.test(pg.cls);
@@ -168,42 +159,26 @@
       kat.innerHTML = '<div class="kat-top"><span class="kat-count label" aria-live="polite"></span><button type="button" class="kat-x">Schließen</button></div>' +
         '<div class="kat-stage">' +
           '<button type="button" class="kat-nav kat-prev" aria-label="Zurückblättern">←</button>' +
-          '<div class="kat-book"><div class="kat-spread"></div><div class="kat-leaf" aria-hidden="true"></div><div class="kat-slide"><div class="kat-track"></div></div></div>' +
+          '<div class="kat-book"><div class="kat-spread"></div><div class="kat-leaf" aria-hidden="true"></div></div>' +
           '<button type="button" class="kat-nav kat-next" aria-label="Weiterblättern">→</button>' +
         '</div>';
       document.body.appendChild(kat);
       kat.querySelector('.kat-x').addEventListener('click', katClose);
-      kat.querySelector('.kat-prev').addEventListener('click', function () { flip(-1); });
-      kat.querySelector('.kat-next').addEventListener('click', function () { flip(1); });
+      kat.querySelector('.kat-prev').addEventListener('click', function () { katFlip(-1); });
+      kat.querySelector('.kat-next').addEventListener('click', function () { katFlip(1); });
       kat.querySelector('.kat-spread').addEventListener('click', function (e) {
-        var g = e.target.closest && e.target.closest('[data-go]'); if (g) { goTo(+g.dataset.go); return; }
+        var g = e.target.closest && e.target.closest('[data-go]'); if (g) { katRender(+g.dataset.go); return; }
         if (e.target.closest('a, button')) return;
-        flip(e.target.closest('.kp.l') ? -1 : 1);
+        katFlip(e.target.closest('.kp.l') ? -1 : 1);
       });
-      /* Handy: tippen (links/rechts) und wischen zum Blättern */
-      var slide = kat.querySelector('.kat-slide'), swiped = false, tsx = 0, tsy = 0, tst = 0;
-      slide.addEventListener('click', function (e) {
-        if (swiped) { swiped = false; return; }
-        var g = e.target.closest && e.target.closest('[data-go]'); if (g) { goTo(+g.dataset.go); return; }
-        if (e.target.closest('a, button')) return;
-        var r = slide.getBoundingClientRect();
-        flip((e.clientX - r.left) < r.width * 0.33 ? -1 : 1);
-      });
-      slide.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; tsx = t.clientX; tsy = t.clientY; tst = Date.now(); }, { passive: true });
-      slide.addEventListener('touchend', function (e) {
-        var t = e.changedTouches[0], dx = t.clientX - tsx, dy = t.clientY - tsy;
-        if (Date.now() - tst < 600 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          swiped = true; setTimeout(function () { swiped = false; }, 400); flip(dx < 0 ? 1 : -1);
-        }
-      }, { passive: true });
       addEventListener('keydown', function (e) {
         if (!kat.classList.contains('on')) return;
         if (e.key === 'Escape') katClose();
-        if (e.key === 'ArrowRight') { e.preventDefault(); flip(1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); flip(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); katFlip(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); katFlip(-1); }
       });
     }
-    var kcur = 0, kturning = false, kmode = 'd', mcur = 0;
+    var kcur = 0, kturning = false;
     function kfitText(root) {
       [].forEach.call((root || kat).querySelectorAll('.ko-txt'), function (t) {
         t.style.fontSize = '';
@@ -231,62 +206,8 @@
       var sp = kspreads[i], spread = kat.querySelector('.kat-spread');
       spread.innerHTML = kat.page(sp, sp.l, 'l') + kat.page(sp, sp.r, 'r');
       kfitText(spread);
-      katState(i); kturning = false;
+      katState(i);
     }
-    /* ---- Handy: eine Einzelseite pro Bildschirm, seitlich einschieben ---- */
-    function mpage(it) {
-      var pg = it.pg, full = /kp-cover|kp-blank/.test(pg.cls);
-      return '<div class="kp ' + pg.cls + ' m">' +
-        (full ? '' : (it.proj ? '<div class="kp-head"><span>' + esc(it.proj.titel) + '</span><span>' + esc(it.proj.art) + '</span></div>' : '')) +
-        '<div class="kp-in">' + pg.html + '</div></div>';
-    }
-    function mPreload(i) {
-      var it = kpages[i]; if (!it) return;
-      it.pg.html.replace(/src="([^"]+)"/g, function (_, u) { if (!kpre[u]) { kpre[u] = new Image(); kpre[u].src = u; } return _; });
-    }
-    function mState(i) {
-      mcur = Math.max(0, Math.min(i, kpages.length - 1));
-      var it = kpages[mcur];
-      kat.querySelector('.kat-count').textContent = (it.proj ? it.proj.titel + ' · ' : 'Kilian Einig · ') + (mcur + 1) + ' / ' + kpages.length;
-      kat.querySelector('.kat-prev').disabled = mcur === 0;
-      kat.querySelector('.kat-next').disabled = mcur === kpages.length - 1;
-      mPreload(mcur + 1); mPreload(mcur - 1);
-    }
-    function mRender(i) {
-      var track = kat.querySelector('.kat-track');
-      i = Math.max(0, Math.min(i, kpages.length - 1));
-      track.style.transition = 'none'; track.style.transform = '';
-      track.innerHTML = mpage(kpages[i]);
-      kfitText(track); mState(i); kturning = false;
-    }
-    function mFlip(dir) {
-      var next = mcur + dir, track = kat.querySelector('.kat-track');
-      if (kturning || next < 0 || next >= kpages.length) return;
-      if (reduce) { mRender(next); return; }
-      kturning = true;
-      track.innerHTML = dir > 0 ? mpage(kpages[mcur]) + mpage(kpages[next]) : mpage(kpages[next]) + mpage(kpages[mcur]);
-      kfitText(track);
-      track.style.transition = 'none';
-      track.style.transform = 'translateX(' + (dir > 0 ? '0' : '-100%') + ')';
-      track.offsetWidth;                // Reflow
-      track.style.transition = 'transform 440ms cubic-bezier(.33,0,.2,1)';
-      track.style.transform = 'translateX(' + (dir > 0 ? '-100%' : '0') + ')';
-      mState(next);
-      var ended = false;
-      var done = function () {
-        if (ended) return; ended = true;
-        track.removeEventListener('transitionend', done);
-        track.style.transition = 'none';
-        track.innerHTML = mpage(kpages[mcur]);
-        track.style.transform = '';
-        kfitText(track);
-        requestAnimationFrame(function () { kturning = false; });
-      };
-      track.addEventListener('transitionend', done);
-      setTimeout(done, 600);
-    }
-    function flip(dir) { if (kmode === 'm') mFlip(dir); else katFlip(dir); }
-    function goTo(si) { if (kmode === 'm') mRender(spreadToPage[si] != null ? spreadToPage[si] : 0); else katRender(si); }
     function katFlip(dir) {
       var next = kcur + dir;
       if (kturning || next < 0 || next >= kspreads.length) return;
@@ -342,10 +263,8 @@
       if (!kat) katBuild();
       if (lenis) lenis.stop();
       document.documentElement.classList.add('kat-lock');
-      kmode = innerWidth <= 900 ? 'm' : 'd';
-      kat.classList.toggle('m', kmode === 'm');
       kat.classList.add('on');
-      if (kmode === 'm') mRender(0); else katRender(0);
+      katRender(0);
     }
     function katClose() {
       kat.classList.remove('on');
@@ -353,15 +272,7 @@
       if (lenis) lenis.start();
     }
     var kbtn = $('kat-open'); if (kbtn) kbtn.addEventListener('click', katOpen);
-    addEventListener('resize', function () {
-      if (!kat || !kat.classList.contains('on')) return;
-      var want = innerWidth <= 900 ? 'm' : 'd';
-      if (want === kmode) return;
-      var si = kmode === 'm' ? (pageSpread[mcur] || 0) : kcur;   // Position beim Moduswechsel halten
-      kmode = want; kat.classList.toggle('m', want === 'm'); kturning = false;
-      if (want === 'm') mRender(spreadToPage[si] != null ? spreadToPage[si] : 0);
-      else katRender(si);
-    });
+    addEventListener('resize', function () { if (kat && kat.classList.contains('on') && innerWidth <= 900) katClose(); });
   }
 
   if (PAGE === 'home') {
