@@ -234,10 +234,10 @@ html.kat-lock{overflow:hidden}
 .kat-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);box-shadow:0 16px 54px rgba(30,28,24,.22)}
 @media (prefers-reduced-motion:no-preference){.kat-spread{animation:katIn .5s ease both}}
 @keyframes katIn{from{opacity:0}}
-.kat-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:4;pointer-events:none}
+.kat-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:4;pointer-events:none;will-change:transform}
 .kat-leaf.fwd{left:50%;transform-origin:left center}
 .kat-leaf.bwd{left:0;transform-origin:right center}
-.kat-leaf .lf-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;background:var(--paper);box-shadow:0 16px 54px rgba(30,28,24,.22)}
+.kat-leaf .lf-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-transform:translateZ(0);overflow:hidden;background:var(--paper)}
 .kat-leaf .lf-back{transform:rotateY(180deg)}
 .kat-leaf .kp{position:absolute;inset:0}
 
@@ -449,7 +449,8 @@ html[data-theme="dark"] .about figure{background:#F0F0F0}
 html[data-theme="dark"] .kf.draw .kf-img{background:transparent}
 /* Heft/Katalog folgt dem Dunkelmodus (dunkle Seiten, helle Schrift) */
 html[data-theme="dark"] .kat{background:#000}
-html[data-theme="dark"] .kat-spread,html[data-theme="dark"] .kat-leaf .lf-face{box-shadow:0 16px 54px rgba(0,0,0,.6),0 0 0 1px var(--rule)}
+html[data-theme="dark"] .kat-spread{box-shadow:0 16px 54px rgba(0,0,0,.6),0 0 0 1px var(--rule)}
+html[data-theme="dark"] .kat-leaf .lf-face{box-shadow:0 0 0 1px var(--rule)}
 html[data-theme="dark"] .kp.l{box-shadow:inset -1px 0 0 var(--rule)}
 html[data-theme="dark"] .kt-list button,html[data-theme="dark"] .kp-open dl{border-color:var(--rule)}
 html[data-theme="dark"] .kat-nav{border-color:var(--rule)}

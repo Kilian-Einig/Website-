@@ -215,26 +215,30 @@
       var spread = kat.querySelector('.kat-spread');
       if (reduce) { katRender(next); return; }
       kturning = true;
-      /* Nur die Hälfte tauschen, die sich wirklich ändert – so wird kein Bild neu
-         aufgebaut und es flackert nichts. Das umschlagende Blatt trägt vorne die alte,
-         hinten die neue Seite; darunter liegt schon die freigeblätterte Hälfte. */
+      /* Das umschlagende Blatt trägt vorne die alte, hinten die neue Seite.
+         Reihenfolge gegen Flackern: erst das Blatt an seinen Platz legen, wo es die
+         wechselnde Hälfte deckungsgleich verdeckt, dann erst die Seite darunter
+         austauschen. So wird nie eine frisch gebaute Seite kurz sichtbar. */
       var front, back;
       if (dir > 0) {
         front = kat.page(from, from.r, 'r');
         back = kat.page(to, to.l, 'l');
-        spread.children[1].outerHTML = kat.page(to, to.r, 'r');   // rechte Seite deckt die neue auf
       } else {
         front = kat.page(from, from.l, 'l');
         back = kat.page(to, to.r, 'r');
-        spread.children[0].outerHTML = kat.page(to, to.l, 'l');   // linke Seite deckt die neue auf
       }
       leaf.className = 'kat-leaf ' + (dir > 0 ? 'fwd' : 'bwd');
       leaf.innerHTML = '<div class="lf-face lf-front">' + front + '</div><div class="lf-face lf-back">' + back + '</div>';
-      kfitText(spread); kfitText(leaf);
-      katState(next);
       leaf.style.transition = 'none';
       leaf.style.transform = 'rotateY(0deg)';
-      leaf.offsetWidth;                // Reflow
+      kfitText(leaf);
+      leaf.offsetWidth;                // Reflow: Blatt liegt jetzt (als Kopie der alten Seite) über der Hälfte
+      /* Hälfte darunter austauschen, während sie vom Blatt verdeckt ist */
+      if (dir > 0) spread.children[1].outerHTML = kat.page(to, to.r, 'r');
+      else spread.children[0].outerHTML = kat.page(to, to.l, 'l');
+      kfitText(spread);
+      katState(next);
+      leaf.offsetWidth;                // zweiter Reflow, damit der Tausch als Startzustand gilt
       leaf.style.transition = 'transform 560ms cubic-bezier(.33,0,.2,1)';
       leaf.style.transform = 'rotateY(' + (dir > 0 ? -180 : 180) + 'deg)';
       var ended = false;
@@ -245,8 +249,12 @@
         if (dir > 0) spread.children[0].outerHTML = kat.page(to, to.l, 'l');
         else spread.children[1].outerHTML = kat.page(to, to.r, 'r');
         kfitText(spread);
-        leaf.className = 'kat-leaf'; leaf.innerHTML = ''; leaf.style.transition = 'none'; leaf.style.transform = '';  // … dann das Blatt wegnehmen
-        kturning = false;
+        /* … das Blatt erst im nächsten Frame wegnehmen, damit die neue Seite
+           sicher gezeichnet (und das Bild dekodiert) ist, bevor sie frei liegt. */
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          leaf.className = 'kat-leaf'; leaf.innerHTML = ''; leaf.style.transition = 'none'; leaf.style.transform = '';
+          kturning = false;
+        }); });
       };
       leaf.addEventListener('transitionend', done);
       setTimeout(done, 720);           // Sicherheitsnetz, falls transitionend ausbleibt
