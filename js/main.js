@@ -333,7 +333,7 @@
       var d = D[g[0]], wide = d && d[0] > d[1] * 1.6;
       var media = /\.mp4$/.test(g[0]) ?
         '<video src="' + esc(g[0]) + '" poster="' + esc(g[2] || '') + '" muted loop playsinline controls preload="metadata" aria-label="' + esc(g[1]) + '"></video>' :
-        '<button type="button" class="zoom" aria-label="' + esc(g[1]) + ', groß ansehen"><img src="' + esc(g[0]) + '" alt="' + esc(g[1]) + '"' + dims(g[0]) + ' loading="lazy" decoding="async"></button>';
+        '<button type="button" class="zoom" aria-label="' + esc(g[1]) + ', groß ansehen"><img src="' + esc(g[0]) + '" alt="' + esc(g[2] || g[1]) + '"' + dims(g[0]) + ' loading="lazy" decoding="async"></button>';
       return '<figure class="rv' + (wide ? ' wide' : '') + '">' + media + '<figcaption>' + esc(g[1]) + '</figcaption></figure>';
     };
     var gal = (p.galerie || []).length ? '<div class="gal">' + p.galerie.map(figHtml).join('') + '</div>' : '';
@@ -359,6 +359,7 @@
         '<div class="pp-body rv"><dl>' + facts + '</dl><div class="txt">' + [].concat(p.text).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
           (p.hinweis ? '<p class="hinweis">' + esc(p.hinweis) + '</p>' : '') + '</div></div>' +
         lam + steps + gal + phasen +
+        (p.bildhinweis ? '<p class="bildnote rv">' + esc(p.bildhinweis) + '</p>' : '') +
         '<a class="next rv" href="' + url(nx) + '"><strong>' + esc(nx.titel) + ' <span aria-hidden="true">→</span></strong></a>' +
       '</div>';
 

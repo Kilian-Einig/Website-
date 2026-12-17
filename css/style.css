@@ -212,6 +212,7 @@ a.count{font-weight:400}
 .gal button{display:block;width:100%;padding:0;border:0;background:var(--mist);cursor:zoom-in;overflow:hidden}
 .gal img,.gal video{width:100%}
 .gal figcaption{margin-top:10px;font-size:var(--fs-small);color:var(--stone)}
+.bildnote{margin:0 0 var(--space-l);font-size:var(--fs-small);color:var(--stone)}
 @media (max-width:760px){.gal{grid-template-columns:1fr}}
 
 /* Katalog: durchgehendes Heft, Doppelseite unter Doppelseite zum Scrollen (nur Rechner). */

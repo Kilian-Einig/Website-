@@ -197,19 +197,19 @@ window.SITE = {
       stand: "Entwurf",
       bildLabel: "Rendering",
       kurz: "Kerzenhalter aus verzweigten Dornen, für fünf Kerzen.",
-      hinweis: "Entwurf: bisher nur als 3D-Modell und Rendering, mitten in der Prototypenphase.",
       text: [
         "Dorn 5 ist ein Kerzenhalter, dessen Körper ganz aus verzweigten Dornen besteht. Fünf Arme wachsen aus einem gemeinsamen Stamm nach außen und tragen je eine Standardkerze auf einem kleinen Teller mit Metalldorn. Die spitzen Zacken geben dem Objekt seine Spannung, aggressiv und organisch zugleich, eher Skulptur als Gerät.",
-        "Bisher existiert Dorn 5 als 3D-Modell und Rendering. Gedacht ist es als Designobjekt, gefertigt im 3D-Druck oder aus einer Gießform, zunächst in Kunststoff. Kräftige, reflektierende Farben wie ein glänzendes Rot oder Schwarz sollen die Energie der Form aufnehmen. Material, Fertigung und Farbe stehen noch nicht fest, das Objekt ist mitten in der Entwicklung."
+        "Bisher existiert Dorn 5 als 3D-Modell und Rendering. Gedacht ist es als Designobjekt, gefertigt im 3D-Druck oder aus einer Gießform, zunächst in Kunststoff. Kräftige, reflektierende Farben wie ein glänzendes Rot oder Schwarz sollen die Energie der Form aufnehmen. Das Designobjekt befindet sich in der Entwicklung."
       ],
       fakten: [["Material", "geplant: 3D-Druck (PLA) oder Gießform, Kunststoff"], ["Maße", "ca. 47 cm hoch, bis 25 cm breit"], ["Kerzen", "fünf Standardkerzen auf Metalldornen"], ["Farbe", "glänzendes Rot, weitere Farben denkbar"]],
       bild: "img/dorn5-hero.webp", hell: true,
       bildAlt: "Rendering von Dorn 5: ein roter Kerzenhalter aus verzweigten Dornen trägt fünf weiße Kerzen",
+      bildhinweis: "Alle Abbildungen sind aktuell Renderings.",
       galerie: [
-        ["img/dorn5-front.webp", "Dorn 5 von vorn, fünf weiße Kerzen auf dem verzweigten roten Körper"],
-        ["img/dorn5-fuss.webp", "Der dreibeinige Standfuß und die unteren Kerzenteller"],
-        ["img/dorn5-dornen.webp", "Verzweigte Dornen aus glänzendem Rot, Nahaufnahme"],
-        ["img/dorn5-teller.webp", "Kerzenteller mit Metalldorn, der eine Standardkerze hält"]
+        ["img/dorn5-front.webp", "Vorderansicht", "Dorn 5 von vorn, fünf weiße Kerzen auf dem verzweigten roten Körper"],
+        ["img/dorn5-fuss.webp", "Standfuß", "Der Standfuß von Dorn 5, von unten gesehen"],
+        ["img/dorn5-dornen.webp", "Detail", "Verzweigte Dornen aus glänzendem Rot, Nahaufnahme"],
+        ["img/dorn5-teller.webp", "Detail", "Kerzenteller mit Metalldorn, der eine Kerze hält"]
       ]
     },
     {
