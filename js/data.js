@@ -189,6 +189,30 @@ window.SITE = {
       ]
     },
     {
+      id: "dorn5",
+      rahmen: { src: "img/dorn5-front.webp", fit: "contain", bg: "#CCCCCC" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
+      farbe: "#E8402C",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
+      titel: "Dorn 5",
+      art: "Objekt",
+      stand: "Entwurf",
+      bildLabel: "Rendering",
+      kurz: "Kerzenhalter aus verzweigten Dornen, für fünf Kerzen.",
+      hinweis: "Entwurf: bisher nur als 3D-Modell und Rendering, mitten in der Prototypenphase.",
+      text: [
+        "Dorn 5 ist ein Kerzenhalter, dessen Körper ganz aus verzweigten Dornen besteht. Fünf Arme wachsen aus einem gemeinsamen Stamm nach außen und tragen je eine Standardkerze auf einem kleinen Teller mit Metalldorn. Die spitzen Zacken geben dem Objekt seine Spannung, aggressiv und organisch zugleich, eher Skulptur als Gerät.",
+        "Bisher existiert Dorn 5 als 3D-Modell und Rendering. Gedacht ist es als Designobjekt, gefertigt im 3D-Druck oder aus einer Gießform, zunächst in Kunststoff. Kräftige, reflektierende Farben wie ein glänzendes Rot oder Schwarz sollen die Energie der Form aufnehmen. Material, Fertigung und Farbe stehen noch nicht fest, das Objekt ist mitten in der Entwicklung."
+      ],
+      fakten: [["Material", "geplant: 3D-Druck (PLA) oder Gießform, Kunststoff"], ["Maße", "ca. 47 cm hoch, bis 25 cm breit"], ["Kerzen", "fünf Standardkerzen auf Metalldornen"], ["Farbe", "glänzendes Rot, weitere Farben denkbar"]],
+      bild: "img/dorn5-hero.webp", hell: true,
+      bildAlt: "Rendering von Dorn 5: ein roter Kerzenhalter aus verzweigten Dornen trägt fünf weiße Kerzen",
+      galerie: [
+        ["img/dorn5-front.webp", "Dorn 5 von vorn, fünf weiße Kerzen auf dem verzweigten roten Körper"],
+        ["img/dorn5-fuss.webp", "Der dreibeinige Standfuß und die unteren Kerzenteller"],
+        ["img/dorn5-dornen.webp", "Verzweigte Dornen aus glänzendem Rot, Nahaufnahme"],
+        ["img/dorn5-teller.webp", "Kerzenteller mit Metalldorn, der eine Standardkerze hält"]
+      ]
+    },
+    {
       id: "skelettstuhl",
       rahmen: { src: "img/skelett-render.webp", fit: "contain", bg: "#FFFFFF" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#E6E6E6",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
@@ -207,14 +231,18 @@ window.SITE = {
   ],
 
 
+  /* Startseite: welche Projekte groß auf der Hauptseite erscheinen (Reihenfolge = Anzeige).
+     Fehlt diese Liste, zeigt die Startseite automatisch die ersten vier Projekte. */
+  startseite: ["woven", "lmp01", "hochstapler", "lmp02", "dorn5"],
+
   /* Reihenfolge der Bilder im Auftakt: Leuchten springen immer wieder dazwischen */
-  auftakt: ["woven", "lmp01", "hochstapler", "lmp02", "regal", "lmp03", "skelettstuhl"],
+  auftakt: ["woven", "lmp01", "hochstapler", "lmp02", "regal", "lmp03", "dorn5", "skelettstuhl"],
 
   /* Startseite: Was ich mache. Kurz und konkret: ein Satz, was dazugehört, welche Projekte es zeigen. */
   felder: [
     { titel: "Möbel & Objekte", text: "Einzelstücke und Sonderanfertigungen, vom Entwurf bis zum fertigen Stück.",
       punkte: ["Entwurf und Konstruktion", "Metallbau: schweißen, biegen, fügen", "Holz-, Textil- und Polsterarbeiten", "Prototyp und Fertigung in der eigenen Werkstatt"],
-      projekte: ["woven", "skelettstuhl", "lmp03"] },
+      projekte: ["woven", "dorn5", "lmp03"] },
     { titel: "Licht & Technik", text: "Objekte, die leuchten, reagieren und sich steuern lassen.",
       punkte: ["Elektrik und Elektronik", "Licht planen und integrieren", "Steuerung und Programmierung", "Bedienung über Regler, Sensoren oder App"],
       projekte: ["lmp01", "lmp02"] },
