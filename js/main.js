@@ -328,7 +328,7 @@
     document.title = p.titel + ' · Kilian Einig';
 
     var heroImg = p.interaktiv === 'konfigurator' ? konfig() :
-      '<figure class="pp-hero' + (p.hell ? ' light' : '') + '">' + (p.bildLabel ? '<span class="blabel label">' + esc(p.bildLabel) + '</span>' : '') +
+      '<figure class="pp-hero' + (p.hell ? ' light' : '') + (p.bildWeit ? ' weit' : '') + '">' + (p.bildLabel ? '<span class="blabel label">' + esc(p.bildLabel) + '</span>' : '') +
       '<img src="' + esc(p.bild) + '" alt="' + esc(p.bildAlt) + '"' + dims(p.bild) + ' decoding="async" fetchpriority="high"' + (p.fokus ? ' style="object-position:' + esc(p.fokus) + '"' : '') + '></figure>';
 
     var lam = p.interaktiv === 'lamellen' ?

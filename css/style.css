@@ -183,6 +183,9 @@ a.count{font-weight:400}
 .pp-hero img{width:100%;max-height:86svh;object-fit:contain}
 .pp-hero.light{background:var(--paper)}
 .pp-hero.light img{object-fit:contain}
+/* Breit erweiterte Renderings (bildWeit): füllen immer die ganze Breite, am Handy quadratischer Ausschnitt aus der Mitte */
+.pp-hero.weit img{object-fit:cover}
+@media (max-width:760px){.pp-hero.weit img{aspect-ratio:1}}
 .blabel{position:absolute;left:12px;top:12px;background:var(--paper);padding:6px 8px;z-index:1}
 .pp-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--space-m) clamp(24px,5vw,80px);padding-block:var(--space-l);align-items:start}
 .pp-body dl{margin:0}

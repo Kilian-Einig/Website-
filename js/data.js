@@ -192,7 +192,7 @@ window.SITE = {
     },
     {
       id: "dorn5",
-      rahmen: { src: "img/dorn5-front.webp", fit: "contain", bg: "#CCCCCC" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
+      rahmen: { src: "img/dorn5-front-breit.webp", pos: "50% 50%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#E8402C",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "Dorn 5",
       art: "Objekt",
@@ -204,7 +204,7 @@ window.SITE = {
         "Bisher existiert Dorn 5 als 3D-Modell und Rendering. Gedacht ist es als Designobjekt, gefertigt im 3D-Druck oder aus einer Gießform, zunächst in Kunststoff. Kräftige, reflektierende Farben wie ein glänzendes Rot oder Schwarz sollen die Energie der Form aufnehmen. Das Designobjekt befindet sich in der Entwicklung."
       ],
       fakten: [["Material", "geplant: 3D-Druck (PLA) oder Gießform, Kunststoff"], ["Maße", "ca. 47 cm hoch, bis 25 cm breit"], ["Kerzen", "fünf Standardkerzen auf Metalldornen"], ["Farbe", "glänzendes Rot, weitere Farben denkbar"]],
-      bild: "img/dorn5-hero.webp", hell: true,
+      bild: "img/dorn5-hero-breit.webp", bildWeit: true,   // seitlich erweitertes Rendering: am Rechner volle Breite, am Handy quadratischer Ausschnitt
       bildAlt: "Rendering von Dorn 5: ein roter Kerzenhalter aus verzweigten Dornen trägt fünf weiße Kerzen",
       galerie: [
         ["img/dorn5-front.webp", "Vorderansicht", "Dorn 5 von vorn, fünf weiße Kerzen auf dem verzweigten roten Körper"],

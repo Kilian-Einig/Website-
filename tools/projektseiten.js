@@ -108,7 +108,8 @@ console.log(ids.length + ' Projektseiten, js/seiten.js und sitemap.xml geschrieb
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: OG_W, height: OG_H } });
   for (const p of offen) {
-    const r = p.rahmen || { src: p.bild };
+    /* Breit erweiterte Titelbilder (bildWeit) passen besser ins Querformat als der 3:2-Ausschnitt */
+    const r = p.bildWeit ? { src: p.bild } : (p.rahmen || { src: p.bild });
     const daten = 'data:image/' + path.extname(r.src).slice(1).replace('jpg', 'jpeg') + ';base64,' + fs.readFileSync(path.join(ROOT, r.src)).toString('base64');
     await page.setContent('<html><body style="margin:0;background:' + (r.bg || '#F0F0F0') + '">' +
       '<img src="' + daten + '" style="display:block;width:' + OG_W + 'px;height:' + OG_H + 'px;object-fit:' + (r.fit || 'cover') + ';object-position:' + (r.pos || '50% 50%') + '"></body></html>');
