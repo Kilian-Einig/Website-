@@ -7,7 +7,16 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var two = function (n) { return (n < 10 ? '0' : '') + n; };
   var dims = function (src) { return D[src] ? ' width="' + D[src][0] + '" height="' + D[src][1] + '"' : ''; };
-  var url = function (p) { return 'projekt.html?id=' + encodeURIComponent(p.id); };
+  /* Projekte mit eigener Seite (projekt-<id>.html, erzeugt von tools/projektseiten.js) bekommen deren Adresse,
+     damit geteilte Links Titel und Vorschaubild zeigen. Alles andere läuft weiter über projekt.html?id=… */
+  var SEITEN = window.SEITEN || [];
+  var hasPage = function (id) { return SEITEN.indexOf(id) > -1; };
+  var url = function (p) { return hasPage(p.id) ? 'projekt-' + p.id + '.html' : 'projekt.html?id=' + encodeURIComponent(p.id); };
+  /* Alte Links (projekt.html?id=woven) zur eigenen Projektseite weiterleiten */
+  if (PAGE === 'projekt' && !B.dataset.id) {
+    var altId = new URLSearchParams(location.search).get('id');
+    if (hasPage(altId)) { location.replace('projekt-' + altId + '.html' + location.hash); return; }
+  }
   var byId = function (id) { return S.projekte.filter(function (p) { return p.id === id; })[0]; };
   /* Ein Bild im einheitlichen Rahmen: Ausschnitt (pos) oder ganz eingepasst (fit: contain) */
   /* Projektkachel: gleicher 3:2-Ausschnitt, Name, Art, Kurzsatz. Für Startseite und Übersicht. */
@@ -312,7 +321,7 @@
 
   /* ================= Projektseite ================= */
   if (PAGE === 'projekt') {
-    var id = new URLSearchParams(location.search).get('id');
+    var id = B.dataset.id || new URLSearchParams(location.search).get('id');
     var i = S.projekte.findIndex(function (p) { return p.id === id; });
     if (i < 0) { location.replace('projekte.html'); return; }
     var p = S.projekte[i], nx = S.projekte[(i + 1) % S.projekte.length];

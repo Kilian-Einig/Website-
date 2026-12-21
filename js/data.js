@@ -2,6 +2,8 @@
    Inhalte der Website. Alles, was sich ändert, steht hier.
    Neues Projekt: einen Eintrag in "projekte" ergänzen.
    Die Reihenfolge hier ist die Reihenfolge auf der Seite.
+   Danach: node tools/projektseiten.js  (eigene Projektseite mit Linkvorschau,
+   Vorschaubild und Sitemap). Ohne diesen Schritt läuft das Projekt über projekt.html?id=….
    ============================================================ */
 window.SITE = {
   name: "Kilian Einig",

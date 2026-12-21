@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kilianeinig.de/</loc><lastmod>2026-10-31</lastmod><priority>1.0</priority></url>
-  <url><loc>https://kilianeinig.de/projekte.html</loc><lastmod>2026-10-31</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=woven</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=lmp01</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=hochstapler</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=lmp02</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=regal</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=lmp03</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kilianeinig.de/projekt.html?id=skelettstuhl</loc><lastmod>2026-10-31</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
+  <url><loc>https://kilianeinig.de/projekte.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-woven.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-lmp01.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-hochstapler.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-lmp02.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-regal.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-lmp03.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-dorn5.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://kilianeinig.de/projekt-skelettstuhl.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 </urlset>
