@@ -41,6 +41,7 @@
 </script>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<link rel="expect" href="#ende" blocking="render">
 
 </head>
 <body data-page="home">
@@ -59,54 +60,58 @@
 </header>
 
 <main id="main">
-  <!-- 1 · Auftakt -->
-  <section class="hero" id="start" aria-labelledby="h-hero">
-    <div class="hero-img" id="hero-img">
-      <span class="mark-wrap"><svg class="hero-mark" viewBox="10 10 90 100" role="img" aria-label="Logo von Kilian Einig"><path d="M10,10 H100 V40 L60,60 L100,80 V110 H10 Z"/></svg></span>
+  <!-- 1 · Auftakt und Projekte: das Logo öffnet sich zum ersten Projekt, die nächsten fahren darüber -->
+  <section class="stack" id="start" aria-labelledby="h-hero">
+    <div class="opener panel" id="opener" data-tone="">
+      <div class="op-mark"><div class="op-pics" id="op-pics"></div></div>
+      <h1 class="op-words wrap" id="h-hero"><span class="vh">Kilian Einig – </span><span class="wd">Innenarchitektur</span> <span class="wd">Produktdesign</span> <span class="wd">Mechatronik</span></h1>
     </div>
-    <div class="wrap hero-body">
-      <div class="hero-copy">
-        <h1 id="h-hero"><span class="vh">Kilian Einig – </span>Innenarchitektur · Produktdesign · Mechatronik</h1>
-      </div>
-    </div>
+    <div class="op-run"></div>
   </section>
 
-  <!-- 2 · Projekte -->
-  <section class="sec wrap" id="projekte" aria-labelledby="h-projekte">
-    <h2 class="rule-title" id="h-projekte">Projekte</h2>
-    <div class="stack" id="works"></div>
+  <!-- 2 · Weitere Projekte als Liste -->
+  <section class="liste" id="projekte" aria-labelledby="h-projekte" data-kerbe data-tone="">
+    <div class="wrap">
+      <h2 class="titel" id="h-projekte">Weitere Projekte</h2>
+      <div id="zeilen"></div>
+      <a class="alle" href="projekte.html"><span id="alle-text">Alle Projekte</span><span class="pfeil" aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <!-- 3 · Was ich mache -->
   <section class="sec wrap" id="arbeit" aria-labelledby="h-arbeit">
-    <h2 class="rule-title" id="h-arbeit">Was ich mache</h2>
-    <ul class="felder" id="felder"></ul>
-    <blockquote class="quote" id="zitat"></blockquote>
+    <h2 class="titel" id="h-arbeit">Was ich mache</h2>
+    <div class="arbeit">
+      <div class="ar-media" id="ar-media" aria-hidden="true"></div>
+      <ul class="felder" id="felder"></ul>
+    </div>
   </section>
+
+  <blockquote class="satz wrap" id="zitat"></blockquote>
 
   <!-- 4 · Über mich -->
   <section class="sec wrap" id="ueber" aria-labelledby="h-ueber">
-    <h2 class="vh" id="h-ueber">Über mich</h2>
     <div class="about">
-      <figure><img src="img/portrait.webp" alt="Porträt von Kilian Einig in Schwarzweiß" width="1600" height="1101" loading="lazy" decoding="async"></figure>
+      <figure data-drift><img src="img/portrait.webp" alt="Porträt von Kilian Einig in Schwarzweiß" width="1600" height="1101" loading="lazy" decoding="async"></figure>
       <div class="about-copy">
-        <h3>Hi, ich bin Kilian.</h3>
+        <h2 class="titel" id="h-ueber">Hi, ich bin Kilian.</h2>
         <div id="about-text"></div>
       </div>
     </div>
   </section>
 </main>
 
-
-
-<!-- 8 · Kontakt -->
-<section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+<!-- 5 · Kontakt -->
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt" data-kerbe data-tone="invers">
   <div class="wrap">
-    <h2 id="h-kontakt"><span class="w">Lass</span> <span class="w">uns</span><br><span class="w">etwas</span><br><span class="w">bauen.</span></h2>
-    <p class="contact-sub">Ich bin offen für Zusammenarbeit, für individuelle Objekte als Auftragsarbeit und für Projekte an der Schnittstelle von Technik und Design. Schreib mir gern.</p>
-    <div class="contact-links">
-      <a class="btn btn-ghost mail" id="mail" href="mailto:kilianeinig@gmx.de">kilianeinig@gmx.de →</a>
-      <a class="btn btn-ghost" data-insta="name" href="https://www.instagram.com/kilian.einig/" target="_blank" rel="noopener">@kilian.einig</a>
+    <h2 id="h-kontakt"><span class="w">Lass uns</span><br><span class="w">etwas bauen.</span></h2>
+    <div class="contact-unten">
+      <p class="contact-sub">Ich bin offen für Zusammenarbeit, für individuelle Objekte als Auftragsarbeit und für Projekte an der Schnittstelle von Technik und Design. Schreib mir gern.</p>
+      <div class="contact-links">
+        <a class="btn-kontakt mail" id="mail" href="mailto:kilianeinig@gmx.de">kilianeinig@gmx.de →</a>
+        <a class="btn-kontakt" data-insta="name" href="https://www.instagram.com/kilian.einig/" target="_blank" rel="noopener">@kilian.einig</a>
+        <button type="button" class="kopieren" id="kopieren" aria-live="polite" hidden>Adresse kopieren</button>
+      </div>
     </div>
   </div>
 </section>
@@ -129,5 +134,7 @@
 <script src="js/seiten.js"></script>
 <script src="js/dims.js"></script>
 <script src="js/main.js"></script>
+<script src="js/szene.js"></script>
+<div id="ende"></div>
 </body>
 </html>

@@ -19,12 +19,18 @@
   }
   var byId = function (id) { return S.projekte.filter(function (p) { return p.id === id; })[0]; };
   /* Ein Bild im einheitlichen Rahmen: Ausschnitt (pos) oder ganz eingepasst (fit: contain) */
-  /* Projektkachel: gleicher 3:2-Ausschnitt, Name, Art, Kurzsatz. Für Startseite und Übersicht. */
+  /* Projektkachel für die Übersicht */
   var tile = function (p, i) {
-    return '<a class="tile rv" style="--d:' + (i % 3 * 130) + 'ms" href="' + url(p) + '">' +
-      '<div class="tile-ph"' + (p.rahmen.bg ? ' style="background:' + p.rahmen.bg + '"' : '') + '>' + frameImg(p.rahmen, p.bildAlt, i < 3) + '</div>' +
-      '<div class="tile-cap"><h3>' + esc(p.titel) + '</h3></div>' +
-      '<p class="tile-kurz">' + esc(p.kurz) + '</p></a>';
+    return '<a class="tile rv" data-id="' + esc(p.id) + '" data-zeiger="Ansehen" style="--d:' + (i % 2 * 120) + 'ms" href="' + url(p) + '">' +
+      '<div class="tile-ph"' + (p.rahmen.bg ? ' style="background:' + p.rahmen.bg + '"' : '') + '>' + frameImg(p.rahmen, p.bildAlt, i < 2) + '</div>' +
+      '<div class="tile-cap"><h2>' + esc(p.titel) + '</h2><p class="tile-kurz">' + esc(p.kurz) + '</p></div></a>';
+  };
+  /* Bildschirmfüllende Projektfläche: Startseite und „Nächstes Projekt“ */
+  var caption = function (p) { return '<span class="pn-cap wrap"><strong class="pn-titel"><span>' + esc(p.titel) + '</span></strong><span class="pn-kurz">' + esc(p.kurz) + '</span></span>'; };
+  var panel = function (p) {
+    var g = p.gross;
+    return '<a class="panel' + (g.hell ? ' hell' : '') + (g.fit === 'contain' ? ' frei' : '') + '" data-kerbe data-tone="' + (g.hell ? 'hell' : 'foto') + '" data-zeiger="Ansehen" href="' + url(p) + '"' + (g.bg ? ' style="background:' + g.bg + '"' : '') + '>' +
+      frameImg(g, p.bildAlt) + caption(p) + '</a>';
   };
   var frameImg = function (r, alt, eager) {
     return '<img src="' + esc(r.src) + '" alt="' + esc(alt) + '"' + dims(r.src) + (eager ? '' : ' loading="lazy"') + ' decoding="async" style="object-fit:' + (r.fit || 'cover') + ';object-position:' + (r.pos || '50% 50%') + '">';
@@ -46,10 +52,7 @@
   [].forEach.call(document.querySelectorAll('[data-insta]'), function (a) { a.href = S.instagram.url; if (a.dataset.insta === 'name') a.textContent = S.instagram.name; });
   if ($('foot')) $('foot').textContent = '© ' + new Date().getFullYear() + ' ' + S.name + ' · ' + S.ort;
 
-  /* Kopfzeile: durchsichtig über dem Auftakt, weiß beim Scrollen */
   var hd = $('top');
-  function onScroll() { hd.classList.toggle('scrolled', scrollY > 8); }
-  if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
   /* Farbschema: schlichter Umschalter in der Kopfleiste, Auswahl wird gemerkt */
   (function () {
@@ -285,36 +288,55 @@
   }
 
   if (PAGE === 'home') {
-    /* Projekte: groß untereinander, eins nach dem anderen zum Durchscrollen. Die Übersicht hat ihr eigenes Raster. */
-    /* Auf der Startseite nur die ersten vier Projekte groß; der Rest steht in der Übersicht. */
-    var HOME = 4;
-    var homeList = (S.startseite && S.startseite.map(byId).filter(Boolean)) || S.projekte.slice(0, HOME);
-    $('works').innerHTML = homeList.map(function (p, i) {
-      return '<a class="big rv" href="' + url(p) + '">' +
-        '<div class="big-ph"' + (p.rahmen.bg ? ' style="background:' + p.rahmen.bg + '"' : '') + '>' + frameImg(p.rahmen, p.bildAlt, i === 0) + '</div>' +
-        '<div class="big-cap"><h3>' + esc(p.titel) + '</h3><p class="big-kurz">' + esc(p.kurz) + '</p></div></a>';
-    }).join('') + (S.projekte.length > homeList.length
-      ? '<a class="big-more rv" href="projekte.html"><span>Weitere Projekte entdecken</span><span aria-hidden="true">→</span></a>'
-      : '');
+    /* Projekte aus "startseite" bildschirmfüllend, das erste öffnet sich aus dem Logo. Der Rest folgt als Liste. */
+    var homeList = (S.startseite && S.startseite.map(byId).filter(Boolean)) || S.projekte.slice(0, 4), still = !document.documentElement.classList.contains('motion');
+    $('op-pics').innerHTML = S.auftakt.map(function (a) { return '<div class="op-pic">' + frameImg(a, '', true) + '</div>'; }).join('');
+    var first = homeList[0];
+    $('opener').insertAdjacentHTML('beforeend', '<a class="panel-hit" data-zeiger="Ansehen" href="' + url(first) + '">' + caption(first) + '</a>');
+    $('start').insertAdjacentHTML('beforeend', homeList.slice(still ? 0 : 1).map(panel).join(''));
+    $('zeilen').innerHTML = S.projekte.filter(function (p) { return homeList.indexOf(p) < 0; }).map(function (p) {
+      return '<a class="zeile" href="' + url(p) + '" data-bild="' + esc(p.gross.src) + '"' + (p.gross.fit ? ' data-fit="' + p.gross.fit + '"' : '') + '>' +
+        '<span class="z-bild">' + frameImg(p.rahmen, '') + '</span><h3>' + esc(p.titel) + '</h3><span class="z-kurz">' + esc(p.kurz) + '</span><span class="z-art">' + esc(p.art) + '</span></a>';
+    }).join('');
+    $('alle-text').textContent = 'Alle ' + S.projekte.length + ' Projekte ansehen';
+
+    $('ar-media').innerHTML = S.felder.map(function (f, i) { return '<img' + (i ? '' : ' class="an"') + ' src="' + esc(f.bild) + '" alt=""' + dims(f.bild) + ' loading="lazy" decoding="async">'; }).join('');
     $('felder').innerHTML = S.felder.map(function (f) {
-      return '<li class="rv feld"><h3>' + esc(f.titel) + '</h3><p class="feld-text">' + esc(f.text) + '</p></li>';
+      return '<li class="feld"><img class="feld-bild" src="' + esc(f.bild) + '" alt=""' + dims(f.bild) + ' loading="lazy" decoding="async"><h3>' + esc(f.titel) + '</h3><p class="feld-text">' + esc(f.text) + '</p>' +
+        '<ul class="punkte">' + f.punkte.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<p class="feld-links">' + f.projekte.map(function (id) { var q = byId(id); return '<a href="' + url(q) + '">' + esc(q.titel) + '</a>'; }).join('') + '</p></li>';
     }).join('');
 
-    $('zitat').innerHTML = '<p>' + esc(S.zitat) + '</p>';
+    $('zitat').innerHTML = '<p>' + S.zitat.split(' ').map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</p>';
     $('about-text').innerHTML = S.ueber.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
-
     $('mail').href = 'mailto:' + S.email; $('mail').textContent = S.email + ' →';
 
     reveal(document.querySelectorAll('.rv'));
-    [].forEach.call(document.querySelectorAll('.contact .w'), function (w, k) { w.style.setProperty('--d', (k * 150) + 'ms'); });
+    [].forEach.call(document.querySelectorAll('.contact .w'), function (w, k) { w.style.setProperty('--d', (k * 120) + 'ms'); });
     reveal(document.querySelectorAll('.contact h2'));
 
   }
 
   /* ================= Projektübersicht ================= */
   if (PAGE === 'uebersicht') {
-    $('count').textContent = '( ' + two(S.projekte.length) + ' Projekte )';
-    $('overview').innerHTML = S.projekte.map(tile).join('');
+    /* Filter nach Art; die Kacheln ordnen sich dabei sichtbar um, wenn der Browser es kann */
+    var arten = ['Alle'].concat(S.projekte.map(function (p) { return p.art; }).filter(function (a, k, l) { return l.indexOf(a) === k; }));
+    var zahl = function (a) { return S.projekte.filter(function (p) { return a === 'Alle' || p.art === a; }).length; };
+    var zeige = function (a, sofort) {
+      $('overview').innerHTML = S.projekte.filter(function (p) { return a === 'Alle' || p.art === a; }).map(tile).join('');
+      [].forEach.call($('overview').children, function (t) { t.style.viewTransitionName = 'k-' + t.dataset.id; if (sofort) t.classList.add('in'); });
+      [].forEach.call($('filter').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.art === a)); });
+    };
+    /* Namen nur während des Filterns, sonst stören sie den Seitenwechsel */
+    var frei = function () { [].forEach.call($('overview').children, function (t) { t.style.viewTransitionName = ''; }); };
+    $('filter').innerHTML = arten.map(function (a) { return '<button type="button" data-art="' + esc(a) + '">' + esc(a) + '<sup>' + zahl(a) + '</sup></button>'; }).join('');
+    $('filter').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      if (!document.startViewTransition || reduce) { zeige(b.dataset.art, true); frei(); return; }
+      [].forEach.call($('overview').children, function (t) { t.style.viewTransitionName = 'k-' + t.dataset.id; });
+      document.startViewTransition(function () { zeige(b.dataset.art, true); }).finished.then(frei, frei);
+    });
+    zeige('Alle'); frei();
     reveal(document.querySelectorAll('#overview .rv'));
     setupCatalog();
   }
@@ -327,9 +349,14 @@
     var p = S.projekte[i], nx = S.projekte[(i + 1) % S.projekte.length];
     document.title = p.titel + ' · Kilian Einig';
 
-    var heroImg = p.interaktiv === 'konfigurator' ? konfig() :
-      '<figure class="pp-hero' + (p.hell ? ' light' : '') + (p.bildWeit ? ' weit' : '') + '">' + (p.bildLabel ? '<span class="blabel label">' + esc(p.bildLabel) + '</span>' : '') +
-      '<img src="' + esc(p.bild) + '" alt="' + esc(p.bildAlt) + '"' + dims(p.bild) + ' decoding="async" fetchpriority="high"' + (p.fokus ? ' style="object-position:' + esc(p.fokus) + '"' : '') + '></figure>';
+    var konf = p.interaktiv === 'konfigurator', g = p.kopf || p.gross;
+    var tools = '<div class="pp-tools wrap"><a class="back" href="projekte.html">← Alle Projekte</a><button type="button" class="kat-open" id="kat-open">Katalogansicht</button></div>';
+    /* Projekte mit Konfigurator beginnen mit Titel und Bedienung, alle anderen mit dem bildschirmfüllenden Foto */
+    var kopf = konf ?
+      '<div class="wrap pp-frei"><header class="pp-head"><h1 class="pp-title"><span>' + esc(p.titel) + '</span></h1><p class="pp-kurz">' + esc(p.kurz) + '</p></header>' + konfig() + '</div>' :
+      '<header class="pp-kopf' + (g.hell ? ' hell' : '') + (g.fit === 'contain' ? ' frei' : '') + '" data-tone="' + (g.hell ? 'hell' : 'foto') + '"' + (g.bg ? ' style="background:' + g.bg + '"' : '') + '>' +
+        '<div class="pp-bild" data-drift><img src="' + esc(g.src) + '" alt="' + esc(p.bildAlt) + '"' + dims(g.src) + ' decoding="async" fetchpriority="high" style="object-fit:' + (g.fit || 'cover') + ';object-position:' + (g.pos || '50% 50%') + '"></div>' +
+        '<div class="pn-cap wrap"><h1 class="pn-titel"><span>' + esc(p.titel) + '</span></h1><p class="pn-kurz">' + esc(p.kurz) + (p.bildLabel ? ' <span class="pn-label">' + esc(p.bildLabel) + '</span>' : '') + '</p></div></header>';
 
     var lam = p.interaktiv === 'lamellen' ?
       '<div class="stage-dark lamellen" id="lmp01-lamellen" role="img" aria-label="Simulation von LMP 01: Lamellen leuchten auf, wenn sich Maus oder Finger nähern"><canvas></canvas><p class="hint">Fahr mit Maus oder Finger über die Lamellen.</p></div>' : '';
@@ -342,7 +369,7 @@
       var d = D[g[0]], wide = d && d[0] > d[1] * 1.6;
       var media = /\.mp4$/.test(g[0]) ?
         '<video src="' + esc(g[0]) + '" poster="' + esc(g[2] || '') + '" muted loop playsinline controls preload="metadata" aria-label="' + esc(g[1]) + '"></video>' :
-        '<button type="button" class="zoom" aria-label="' + esc(g[1]) + ', groß ansehen"><img src="' + esc(g[0]) + '" alt="' + esc(g[2] || g[1]) + '"' + dims(g[0]) + ' loading="lazy" decoding="async"></button>';
+        '<button type="button" class="zoom" data-zeiger="Vergrößern" aria-label="' + esc(g[1]) + ', groß ansehen"><img src="' + esc(g[0]) + '" alt="' + esc(g[2] || g[1]) + '"' + dims(g[0]) + ' loading="lazy" decoding="async"></button>';
       return '<figure class="rv' + (wide ? ' wide' : '') + '">' + media + '<figcaption>' + esc(g[1]) + '</figcaption></figure>';
     };
     var gal = (p.galerie || []).length ? '<div class="gal">' + p.galerie.map(figHtml).join('') + '</div>' : '';
@@ -358,35 +385,38 @@
     var facts = [['Art', p.art], ['Stand', p.stand]].concat(p.fakten || []).map(function (f) { return '<div><dt class="label">' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
 
     $('projekt').innerHTML =
+      kopf + tools +
       '<div class="wrap">' +
-        '<header class="pp-head">' +
-          '<div class="pp-tools"><a class="back" href="projekte.html">← Alle Projekte</a><button type="button" class="kat-open" id="kat-open">Katalogansicht</button></div>' +
-          '<h1 class="pp-title"><span>' + esc(p.titel) + '</span></h1>' +
-          '<p class="pp-kurz">' + esc(p.kurz) + '</p>' +
-        '</header>' +
-        heroImg +
         '<div class="pp-body rv"><dl>' + facts + '</dl><div class="txt">' + [].concat(p.text).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
           (p.hinweis ? '<p class="hinweis">' + esc(p.hinweis) + '</p>' : '') + '</div></div>' +
         lam + steps + gal + phasen +
         (p.bildhinweis ? '<p class="bildnote rv">' + esc(p.bildhinweis) + '</p>' : '') +
-        '<a class="next rv" href="' + url(nx) + '"><strong>' + esc(nx.titel) + ' <span aria-hidden="true">→</span></strong></a>' +
-      '</div>';
+      '</div>' + panel(nx).replace('<span class="pn-cap wrap">', '<span class="pn-cap wrap"><span class="pn-weiter">Nächstes Projekt</span>');
 
     reveal(document.querySelectorAll('#projekt .rv'));
 
     setupCatalog();
 
-    /* Großansicht für Galeriebilder */
-    var lb = $('lb');
+    /* Großansicht: durch alle Bilder des Projekts blättern (Pfeile, Tasten, Wischen) */
+    var lb = $('lb'), zooms = [].slice.call(document.querySelectorAll('.zoom img')), at = 0, sx = null;
+    var zeig = function (k) {
+      at = (k + zooms.length) % zooms.length;
+      var im = lb.querySelector('img'); im.src = zooms[at].src; im.alt = zooms[at].alt;
+      lb.querySelector('p').textContent = zooms[at].alt;
+      lb.querySelector('.lb-zahl').textContent = (at + 1) + ' / ' + zooms.length;
+    };
+    lb.insertAdjacentHTML('beforeend', '<span class="lb-zahl"></span><button type="button" class="lb-vor" data-r="-1" aria-label="Vorheriges Bild">←</button><button type="button" class="lb-vor weiter" data-r="1" aria-label="Nächstes Bild">→</button>');
     document.addEventListener('click', function (e) {
-      var z = e.target.closest && e.target.closest('.zoom');
-      if (z) {
-        var im = z.querySelector('img');
-        lb.querySelector('img').src = im.src; lb.querySelector('img').alt = im.alt;
-        lb.querySelector('p').textContent = im.alt;
-        lb.showModal();
-      } else if (e.target === lb || (e.target.closest && e.target.closest('.x'))) lb.close();
+      if (!e.target.closest) return;
+      var z = e.target.closest('.zoom'), r = e.target.closest('.lb-vor');
+      if (z) { zeig(zooms.indexOf(z.querySelector('img'))); lb.showModal(); if (lenis) lenis.stop(); }
+      else if (r) zeig(at + +r.dataset.r);
+      else if (e.target === lb || e.target.closest('.x')) lb.close();
     });
+    lb.addEventListener('close', function () { if (lenis) lenis.start(); });
+    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') zeig(at + 1); if (e.key === 'ArrowLeft') zeig(at - 1); });
+    lb.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    lb.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 50) zeig(at + (e.clientX < sx ? 1 : -1)); sx = null; });
   }
 
 
@@ -413,7 +443,6 @@
   if (window.Lenis && !reduce) {
     lenis = window.__lenis = new Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
-    lenis.on('scroll', onScroll);
   }
   jumpToHash(); requestAnimationFrame(jumpToHash);
   window.addEventListener('load', jumpToHash);

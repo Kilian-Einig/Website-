@@ -1,6 +1,7 @@
 /* ============================================================
    Inhalte der Website. Alles, was sich ändert, steht hier.
-   Neues Projekt: einen Eintrag in "projekte" ergänzen.
+   Neues Projekt: einen Eintrag in "projekte" ergänzen. "gross" ist das bildschirmfüllende Foto
+   (hell: true = dunkle Schrift auf hellem Bild), "kopf" ein abweichendes Kopfbild der Projektseite.
    Die Reihenfolge hier ist die Reihenfolge auf der Seite.
    Danach: node tools/projektseiten.js  (eigene Projektseite mit Linkvorschau,
    Vorschaubild und Sitemap). Ohne diesen Schritt läuft das Projekt über projekt.html?id=….
@@ -17,6 +18,8 @@ window.SITE = {
   projekte: [
     {
       id: "woven",
+      gross: { src: "img/woven-detail.webp", pos: "50% 40%" },   // bildschirmfüllend auf der Startseite
+      kopf: { src: "img/woven-hero.webp", pos: "50% 90%" },      // Kopfbild der Projektseite, falls anders als "gross"
       rahmen: { src: "img/woven-hero.webp", pos: "50% 88%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#F2557A",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "Woven",
@@ -44,6 +47,7 @@ window.SITE = {
     },
     {
       id: "lmp01",
+      gross: { src: "img/lmp-hero.webp", pos: "50% 50%" },
       rahmen: { src: "img/lmp-hero.webp", pos: "50% 50%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#E8892A",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "LMP 01",
@@ -70,6 +74,7 @@ window.SITE = {
     },
     {
       id: "hochstapler",
+      gross: { src: "img/hs-p13.webp", pos: "40% 70%" },
       rahmen: { src: "img/hs-kammern.webp", pos: "50% 50%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#B08A62",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "Hochstapler",
@@ -119,6 +124,7 @@ window.SITE = {
     },
     {
       id: "lmp02",
+      gross: { src: "img/lmp02-uebersicht.webp", pos: "50% 45%" },
       rahmen: { src: "img/lmp02-uebersicht.webp", pos: "50% 50%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#8FCFCB",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "LMP 02",
@@ -145,6 +151,7 @@ window.SITE = {
     },
     {
       id: "regal",
+      gross: { src: "img/regal-model.webp", pos: "50% 78%" },
       rahmen: { src: "img/regal-model.webp", pos: "50% 75%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#D8C8A8",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "Re:gal",
@@ -168,6 +175,7 @@ window.SITE = {
     },
     {
       id: "lmp03",
+      gross: { src: "img/lmp03-nacht.webp", pos: "50% 50%" },
       rahmen: { src: "img/k-lmp03.webp", pos: "50% 58%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#C9C6C0",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "LMP 03",
@@ -192,6 +200,7 @@ window.SITE = {
     },
     {
       id: "dorn5",
+      gross: { src: "img/dorn5-hero-breit.webp", pos: "50% 60%", hell: true },
       rahmen: { src: "img/dorn5-front-breit.webp", pos: "50% 50%" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#E8402C",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "Dorn 5",
@@ -215,6 +224,7 @@ window.SITE = {
     },
     {
       id: "skelettstuhl",
+      gross: { src: "img/skelett-render.webp", fit: "contain", bg: "#FFFFFF", hell: true },
       rahmen: { src: "img/skelett-render.webp", fit: "contain", bg: "#FFFFFF" },   // einheitlicher 3:2-Ausschnitt für Auftakt und Projektübersicht
       farbe: "#E6E6E6",   // Kastenfarbe im Laufband und im Intro, aus dem Projektfoto
       titel: "Rib Chair",
@@ -236,18 +246,22 @@ window.SITE = {
      Fehlt diese Liste, zeigt die Startseite automatisch die ersten vier Projekte. */
   startseite: ["woven", "lmp01", "hochstapler", "lmp02", "dorn5"],
 
-  /* Reihenfolge der Bilder im Auftakt: Leuchten springen immer wieder dazwischen */
-  auftakt: ["woven", "lmp01", "hochstapler", "lmp02", "regal", "lmp03", "dorn5", "skelettstuhl"],
+  /* Bilder im Logo-Fenster des Auftakts, je Disziplin eins. Das mittlere ist das erste Projekt, in das man hineinfährt. */
+  auftakt: [
+    { src: "img/k-hs-lounge.webp", pos: "50% 60%" },     // Innenarchitektur
+    { src: "img/woven-detail.webp", pos: "50% 40%" },    // Produktdesign
+    { src: "img/lmp-tall.webp", pos: "50% 60%" }         // Mechatronik
+  ],
 
   /* Startseite: Was ich mache. Kurz und konkret: ein Satz, was dazugehört, welche Projekte es zeigen. */
   felder: [
-    { titel: "Möbel & Objekte", text: "Einzelstücke und Sonderanfertigungen, vom Entwurf bis zum fertigen Stück.",
+    { titel: "Möbel & Objekte", bild: "img/woven-step2.webp", text: "Einzelstücke und Sonderanfertigungen, vom Entwurf bis zum fertigen Stück.",
       punkte: ["Entwurf und Konstruktion", "Metallbau: schweißen, biegen, fügen", "Holz-, Textil- und Polsterarbeiten", "Prototyp und Fertigung in der eigenen Werkstatt"],
       projekte: ["woven", "dorn5", "lmp03"] },
-    { titel: "Licht & Technik", text: "Objekte, die leuchten, reagieren und sich steuern lassen.",
+    { titel: "Licht & Technik", bild: "img/k-lmp02-regler.webp", text: "Objekte, die leuchten, reagieren und sich steuern lassen.",
       punkte: ["Elektrik und Elektronik", "Licht planen und integrieren", "Steuerung und Programmierung", "Bedienung über Regler, Sensoren oder App"],
       projekte: ["lmp01", "lmp02"] },
-    { titel: "Architektur & Innenarchitektur", text: "Räume konzipieren und planen, vom ersten Konzept bis zur Werkplanung.",
+    { titel: "Architektur & Innenarchitektur", bild: "img/hs-model.webp", text: "Räume konzipieren und planen, vom ersten Konzept bis zur Werkplanung.",
       punkte: ["Konzept und Entwurf", "Raum- und Nutzungsplanung", "Werk- und Detailplanung", "Visualisierung und Modellbau"],
       projekte: ["hochstapler", "regal"] }
   ],

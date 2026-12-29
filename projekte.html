@@ -30,6 +30,7 @@
 <link rel="preload" href="fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
+<link rel="expect" href="#ende" blocking="render">
 </head>
 <body data-page="uebersicht">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -50,6 +51,7 @@
     <p class="count muted" id="count"></p>
     <button type="button" class="kat-open" id="kat-open">Katalogansicht</button>
   </header>
+  <div class="filter" id="filter" role="group" aria-label="Projekte filtern"></div>
   <div class="overview" id="overview"></div>
 </main>
 <footer class="foot">
@@ -68,5 +70,7 @@
 <script src="js/seiten.js"></script>
 <script src="js/dims.js"></script>
 <script src="js/main.js"></script>
+<script src="js/szene.js"></script>
+<div id="ende"></div>
 </body>
 </html>
