@@ -234,7 +234,7 @@ window.SITE = {
 
   /* Startseite: welche Projekte groß auf der Hauptseite erscheinen (Reihenfolge = Anzeige).
      Fehlt diese Liste, zeigt die Startseite automatisch die ersten vier Projekte. */
-  startseite: ["woven", "lmp01", "hochstapler", "lmp02", "dorn5"],
+  startseite: ["woven", "lmp01", "hochstapler", "dorn5"],
 
   /* Reihenfolge der Bilder im Auftakt: Leuchten springen immer wieder dazwischen */
   auftakt: ["woven", "lmp01", "hochstapler", "lmp02", "regal", "lmp03", "dorn5", "skelettstuhl"],
