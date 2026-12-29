@@ -12,7 +12,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt und ohne fremde Server.
 | Texte, Projekte, Reihenfolge oder Bilder ändern | `js/data.js` |
 | Bilder ablegen | `img/<projekt>/` |
 | Aussehen ändern | `css/style.css` |
-| Bewegung und Übergänge ändern | `js/szene.js` |
+| Bewegung und Übergänge ändern | `js/szene.js` und der Block „Feinschliff“ am Ende von `css/style.css` |
 | Aufbau der Startseite ändern | `index.html` |
 | Aufbau aller Projektseiten ändern | `projekt.html` (Vorlage) |
 | Impressum oder Datenschutz ändern | `impressum.html`, `datenschutz.html` |
@@ -29,7 +29,7 @@ impressum.html, datenschutz.html
 css/style.css           alle Stile
 js/data.js              alle Inhalte
 js/main.js              baut die Seiten aus data.js, Katalog, Großansicht
-js/szene.js             Bewegung: Logo-Fenster, Kerbe, Parallax, Zeiger, Menü
+js/szene.js             Feinschliff: Parallax, Seitenwechsel, Zeiger, Großansicht blättern
 js/theme.js             helles oder dunkles Design vor dem ersten Bild
 js/lmp01.js, lmp02.js   Lamellen-Simulation und Lichtkonfigurator
 js/dims.js              Bildmaße, damit beim Laden nichts springt
@@ -52,9 +52,8 @@ social/                 Instagram-Reel und seine Quelle
 
 1. Bilder als WebP in `img/<id>/` legen, zum Beispiel `img/dorn5/`.
 2. In `js/data.js` einen Eintrag unter `projekte` ergänzen, am besten einen bestehenden kopieren.
-   - `gross`: bildschirmfüllendes Foto (`hell: true` für dunkle Schrift auf hellem Bild)
-   - `rahmen`: Ausschnitt für die Übersicht
-   - `kopf`: nur nötig, wenn die Projektseite mit einem anderen Foto beginnen soll
+   - `bild`: Titelbild der Projektseite
+   - `rahmen`: Ausschnitt für Startseite und Übersicht
 3. Soll es groß auf die Startseite, die `id` in `startseite` eintragen.
 4. `node tools/projektseiten.js` ausführen.
 5. Optional die Bildmaße in `js/dims.js` ergänzen.
