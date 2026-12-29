@@ -95,7 +95,7 @@
        Heller, ruhiger Hintergrund, weiche Einblendung. Bilder frei im Raster, keins doppelt,
        Zeichnungen und Pläne nie beschnitten. Nur am Rechner. */
     var kat = null, kspreads = [], kindex = {};
-    var DRAW = /(plan|schnitt|ansicht|explosion|prinzip|p22|kammerleben|skelett-render)/;
+    var DRAW = /(plan|schnitt|ansicht|explosion|prinzip|kammerleben|skelettstuhl\/rendering)/;
     function katBuild() {
       var two = function (n) { return (n < 10 ? '0' : '') + n; };
       var fig = function (src, alt, cap) {
@@ -493,7 +493,7 @@
   function konfig() {
     var k = [['hv', 'Helligkeit vorne', 'hell'], ['fv', 'Farbe vorne', 'farbe'], ['hh', 'Helligkeit hinten', 'hell'], ['fh', 'Farbe hinten', 'farbe']];
     return '<div class="konfig" id="lmp02-konfig">' +
-      '<div class="view"><img src="img/lmp02-render.webp" alt="Rendering von LMP 02 in gebürstetem Aluminium"><canvas role="img" aria-label="LMP 02, live gemischtes Rendering mit den eingestellten Farben"></canvas></div>' +
+      '<div class="view"><img src="img/lmp02/rendering.webp" alt="Rendering von LMP 02 in gebürstetem Aluminium"><canvas role="img" aria-label="LMP 02, live gemischtes Rendering mit den eingestellten Farben"></canvas></div>' +
       '<div class="panel"><div><p class="ptitle">Stell das Licht ein, wie am Objekt.</p><p class="psub">Vier Regler, zwei Ebenen.</p></div>' +
       '<div class="knobs">' + k.map(function (x) { return '<div class="kn ' + x[2] + '"><div class="knob" tabindex="0" role="slider" aria-label="' + x[1] + '" aria-valuemin="0" aria-valuemax="100" data-key="' + x[0] + '" data-kind="' + x[2] + '"></div><span class="lab">' + x[1] + '</span><output></output></div>'; }).join('') + '</div>' +
       '<div><div class="presets" role="group" aria-label="Voreinstellungen">' + ['Aus', 'Abendlicht', 'Türkis, Rot', 'Weiß'].map(function (p) { return '<button type="button" class="preset" data-preset="' + p + '" aria-pressed="false">' + p + '</button>'; }).join('') + '</div>' +

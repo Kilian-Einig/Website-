@@ -565,3 +565,5 @@ dialog.lb p{padding-inline:72px}
   }
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0s!important}}
+/* Freistehende Objekte auf hellem Grund am Handy ganz zeigen, damit der Text frei bleibt */
+@media (max-width:760px){.panel.hell:not(.frei)>img{height:100%}.motion .panel.hell:not(.frei)>img{transform:none}}

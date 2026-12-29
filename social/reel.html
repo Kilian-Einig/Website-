@@ -1,9 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:SG;src:url(file:///home/user/Website-/fonts/SpaceGrotesk-300.woff2);font-weight:300}
-@font-face{font-family:SG;src:url(file:///home/user/Website-/fonts/SpaceGrotesk-500.woff2);font-weight:500}
-@font-face{font-family:SG;src:url(file:///home/user/Website-/fonts/SpaceGrotesk-700.woff2);font-weight:700}
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk-300.woff2);font-weight:300}
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk-500.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk-700.woff2);font-weight:700}
 body{margin:0;background:#000}
 </style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
@@ -11,15 +11,15 @@ body{margin:0;background:#000}
 /* Brand-Reel Kilian Einig, 1080x1920. render(t) zeichnet den Frame zur Zeit t (Sekunden). */
 const W = 1080, H = 1920, INK = '#141414', PAPER = '#FAFAFA';
 const c = document.getElementById('c'), x = c.getContext('2d');
-const IMG = '/home/user/Website-/img/';
+const IMG = '../img/';
 const files = {
-  woven: 'woven-hero.webp', wovenD: 'woven-detail.webp', cushion: 'woven-cushion.webp',
-  lmp01: 'lmp-hero.webp', hand: 'lmp-hand.webp', hs: 'hs-kammern.webp', schacht: 'hs-schacht.webp',
-  lmp02: 'lmp02-uebersicht.webp', regal: 'regal-model.webp', lmp03: 'lmp03-hero.webp', rib: 'skelett-render.webp',
-  tall: 'lmp-tall.webp', expl: 'lmp02-explosion.webp', cap: 'lmp03-detail.webp', skizze: 'skelett-skizze.webp', konzept: 'hs-konzept.webp', step: 'woven-step2.webp'
+  woven: 'woven/hero.webp', wovenD: 'woven/detail.webp', cushion: 'woven/polster.webp',
+  lmp01: 'lmp01/hero.webp', hand: 'lmp01/hand.webp', hs: 'hochstapler/kammern.webp', schacht: 'hochstapler/schacht.webp',
+  lmp02: 'lmp02/hero.webp', regal: 'regal/modell.webp', lmp03: 'lmp03/hero.webp', rib: 'skelettstuhl/rendering.webp',
+  tall: 'lmp01/seite.webp', expl: 'lmp02/explosion.webp', cap: 'lmp03/detail.webp', skizze: 'skelettstuhl/skizze.webp', konzept: 'hochstapler/konzept.webp', step: 'woven/schritt-2-weben.webp'
 };
 const I = {};
-window.ready = Promise.all(Object.entries(files).map(([k, f]) => new Promise(r => { const im = new Image(); im.onload = r; im.src = 'file://' + IMG + f; I[k] = im; })))
+window.ready = Promise.all(Object.entries(files).map(([k, f]) => new Promise(r => { const im = new Image(); im.onload = r; im.src = IMG + f; I[k] = im; })))
   .then(() => document.fonts.load('700 40px SG')).then(() => document.fonts.load('500 40px SG')).then(() => document.fonts.load('300 40px SG'));
 
 const ease = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);

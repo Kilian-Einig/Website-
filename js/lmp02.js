@@ -5,7 +5,7 @@
 (function () {
   var root = document.getElementById('lmp02-konfig');
   if (!root) return;
-  var SRC = { basis: 'img/lmp02_pass_basis.webp', vorne: 'img/lmp02_pass_vorne.webp', hinten: 'img/lmp02_pass_hinten.webp' };
+  var SRC = { basis: 'img/lmp02/konfigurator-basis.webp', vorne: 'img/lmp02/konfigurator-vorne.webp', hinten: 'img/lmp02/konfigurator-hinten.webp' };
   var HEADROOM = 8.0;   // Passes wurden mit Belichtung −3 gespeichert
   var EXPOSURE = 0.6;
   var LEDGAIN = 0.5;   // Verhältnis LED-Licht zu Studiolicht
