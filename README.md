@@ -44,10 +44,9 @@ fonts/                  Space Grotesk mit Lizenz
 
 tools/                  Skript für Projektseiten, Sitemap und Linkvorschau
 social/                 Instagram-Reel und seine Quelle
-archiv/                 Bilder, die die Website nicht verwendet
 ```
 
-`archiv/`, `social/` und `tools/` werden nicht veröffentlicht (siehe `.vercelignore`).
+`social/` und `tools/` werden nicht veröffentlicht (siehe `.vercelignore`).
 
 ## Ein Projekt hinzufügen
 
